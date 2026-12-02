@@ -1,0 +1,13 @@
+#!/bin/sh
+
+mount_point=$(mktemp -d --suffix .trim-disk)
+
+for arg in "$@"; do
+    mount "$arg" "$mount_point"
+    echo "trimming $arg"
+    fstrim "$mount_point"
+    umount "$mount_point"
+done
+
+rmdir "$mount_point"
+
