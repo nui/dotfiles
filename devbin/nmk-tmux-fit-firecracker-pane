@@ -1,0 +1,12 @@
+#!/bin/sh
+
+if [ -z "$TMUX" ]; then
+    exit 1
+fi
+output=$(tmux display-message -p '#{pane_height} #{pane_width}')
+
+read -r rows cols <<EOS
+$output
+EOS
+
+tmux send-keys "stty rows $rows cols $cols; [ \$TERM = dumb ] && TERM=xterm-256color"
